@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
     <meta name="description" content="WZM Reuploads information hub." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap" rel="stylesheet" />
     <title>WZM Reuploads</title>
     <style>
       :root {
@@ -19,7 +22,7 @@
         --accent: #39d98a;
         --accent-soft: #7cebb0;
         --focus: #ffd166;
-        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        font-family: "Tektur", "Segoe UI", Arial, sans-serif;
       }
 
       * { box-sizing: border-box; }
@@ -197,7 +200,15 @@
           linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
           url("desmond-image.jpe") center / cover no-repeat;
         background-position: center, center 25%;
-        background-size: auto, auto 130%;
+        background-size: auto, cover;
+      }
+      .game-card--dieter {
+        color: #fff;
+        background:
+          linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
+          url("dieter-image.png") center / cover no-repeat;
+        background-position: center, center;
+        background-size: auto, cover;
       }
       .game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
       .card-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; }
@@ -228,8 +239,17 @@
           url("desmond-image.jpe") center / cover no-repeat;
         background-position: center, center 10%;
       }
+      .channel-banner.dieter-channel {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(9, 11, 16, 0.82), rgba(9, 11, 16, 0.3)),
+          url("dieter-image.png") center / cover no-repeat;
+        background-position: center, center 38%;
+      }
       .channel-banner.desmond-channel .eyebrow,
       .channel-banner.desmond-channel p:last-child { color: #e8fff2; }
+      .channel-banner.dieter-channel .eyebrow,
+      .channel-banner.dieter-channel p:last-child { color: #e8fff2; }
       .channel-banner h1 { margin: 0.5rem 0; font-size: clamp(2.6rem, 7vw, 4.5rem); }
       .channel-banner p:last-child { margin-bottom: 0; color: var(--muted); }
       .channel-content {
@@ -241,6 +261,14 @@
       }
       .channel-content h2 { margin-top: 0; }
       .channel-content p { margin-bottom: 0; color: var(--muted); }
+      .channel-heading-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.83em;
+      }
+      .channel-heading-row h2 { margin: 0; }
       .game-links-list {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -260,16 +288,78 @@
         text-decoration: none;
       }
       .game-links-list a::after { content: "↗"; color: var(--accent-soft); }
-       .game-links-list a:hover { border-color: var(--accent); color: var(--accent-soft); }
+      .game-links-list a:hover { border-color: var(--accent); color: var(--accent-soft); }
       .service-links-list a,
       .social-media-list a { justify-content: flex-start; gap: 0.75rem; }
+      .service-links-list a { flex-wrap: wrap; }
+      .service-links-list small {
+        max-width: 9rem;
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: right;
+      }
       .service-links-list svg,
       .social-media-list svg { width: 1.75rem; height: 1.75rem; flex: 0 0 auto; }
+      .patch-notes-button {
+        min-height: 44px;
+        padding: 0.6rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: var(--panel-raised);
+        color: inherit;
+        font: inherit;
+        font-weight: 800;
+        text-align: left;
+      }
+      .patch-notes-button:hover { border-color: var(--accent); color: var(--accent-soft); }
+      .patch-notes-dialog {
+        width: min(32rem, calc(100vw - 2rem));
+        max-width: 32rem;
+        padding: 1.2rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: var(--panel);
+        color: var(--text);
+        box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.45);
+      }
+      .patch-notes-dialog::backdrop { background: rgba(9, 11, 16, 0.72); }
+      .patch-notes-dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .patch-notes-dialog-header h2 { margin: 0; font-size: 1.15rem; }
+      .patch-notes-close {
+        padding: 0.45rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        background: var(--panel-raised);
+        cursor: pointer;
+      }
+      .patch-notes-close:hover { border-color: var(--accent); }
+      .patch-notes-text {
+        width: 100%;
+        height: 16rem;
+        max-height: 55vh;
+        margin-top: 1rem;
+        padding: 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        background: var(--page);
+        color: var(--text);
+        font: inherit;
+        overflow-y: auto;
+        resize: vertical;
+      }
       .faq { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); }
       .faq h2 { margin: 0 0 0.8rem; font-size: 1.25rem; }
       .faq details { padding: 0.8rem 0; border-top: 1px solid var(--line); }
       .faq summary { cursor: pointer; font-weight: 700; }
-       .faq details p { margin-bottom: 0; color: var(--muted); }
+      .faq details p { margin-bottom: 0; color: var(--muted); }
       .donation-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
       .donation-row p { flex: 1; margin: 0; }
       .donation-qr { flex: 0 0 180px; margin: 0; text-align: center; }
@@ -415,10 +505,10 @@
               <a class="game-card" href="#channel-xys" aria-label="Open Xys channel" data-search="xys">
                 <div class="card-label"><strong>xys</strong></div>
               </a>
-              <a class="game-card" href="#channel-creon" aria-label="Open Creon channel" data-search="creon">
-                <div class="card-label"><strong>creon</strong></div>
+              <a class="game-card" href="#channel-creon" aria-label="Open CreonC channel" data-search="creonc creon">
+                <div class="card-label"><strong>CreonC</strong></div>
               </a>
-              <a class="game-card" href="#channel-dieter" aria-label="Open Dieter channel" data-search="dieter">
+              <a class="game-card game-card--dieter" href="#channel-dieter" aria-label="Open Dieter channel" data-search="dieter">
                 <div class="card-label"><strong>dieter</strong></div>
               </a>
               <a class="game-card" href="#channel-takeru" aria-label="Open Takeru channel" data-search="takeru">
@@ -460,7 +550,10 @@
             <p id="channel-version"></p>
           </div>
           <section class="channel-content" aria-labelledby="channel-lobby-title">
-            <h2 id="channel-lobby-title">Game links</h2>
+            <div class="channel-heading-row">
+              <h2 id="channel-lobby-title">Game links</h2>
+              <button class="patch-notes-button" id="patch-notes-button" type="button" aria-haspopup="dialog" aria-controls="patch-notes-dialog" hidden>Patch Notes</button>
+            </div>
             <div class="game-links-list service-links-list" id="game-links-list">
               <a href="https://buzzheavier.com/5zvk5k4v2igd" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -468,6 +561,7 @@
                   <path fill="#171d28" d="M8 6.8h6.2a3.3 3.3 0 0 1 2.2 5.8 3.5 3.5 0 0 1-2.4 6.1H8zm3 2.5v2.5h3a1.25 1.25 0 0 0 0-2.5zm0 5v2h3a1 1 0 0 0 0-2z"/>
                 </svg>
                 <span>BUZZHEAVIER</span>
+                <small>Use VPN or DNS 1.1.1.1</small>
               </a>
               <a href="https://gofile.io/d/Nmssu6Z4" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -476,6 +570,7 @@
                   <path fill="#fff" d="M8 11h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/>
                 </svg>
                 <span>GOFILE</span>
+                <small>Use VPN or DNS 1.1.1.1</small>
               </a>
               <a href="https://drive.google.com/drive/folders/17Wq-JZLxwmr86ilK5U8Hnrjv6yb4aVOX" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -484,6 +579,26 @@
                   <path fill="#ffba00" d="M6.1 14.5h14.2l-3.1 5.9H2.9z"/>
                 </svg>
                 <span>GDRIVE</span>
+              </a>
+            </div>
+            <div class="game-links-list service-links-list" id="dieter-game-links-list" hidden>
+              <a href="https://www.mediafire.com/file/y9upgux2n84cx80/Warzone_16112026_installer.rar/file?action=check" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#36a9e1" d="M3 18.5 8.2 5h3.4L6.4 18.5z"/>
+                  <path fill="#70c24a" d="M8.2 18.5 13.4 5h3.4l-5.2 13.5z"/>
+                  <path fill="#f2bd38" d="M13.4 18.5 18.6 5H22l-5.2 13.5z"/>
+                </svg>
+                <span>MEDIAFIRE</span>
+                <small>game apk</small>
+              </a>
+              <a href="https://www.mediafire.com/file/c43u6aimwout1w0/Warzone_Update_1911.apk/file?action=check" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#36a9e1" d="M3 18.5 8.2 5h3.4L6.4 18.5z"/>
+                  <path fill="#70c24a" d="M8.2 18.5 13.4 5h3.4l-5.2 13.5z"/>
+                  <path fill="#f2bd38" d="M13.4 18.5 18.6 5H22l-5.2 13.5z"/>
+                </svg>
+                <span>MEDIAFIRE</span>
+                <small>1911 update</small>
               </a>
             </div>
             <p id="game-links-empty" hidden>Coming soon.</p>
@@ -499,7 +614,7 @@
                 </svg>
                 <span>YouTube</span>
               </a>
-              <a href="https://www.tiktok.com/@mw3.warzone.steam.mobile" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.tiktok.com/@mw3.warzone.steam.mobile?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path fill="#25f4ee" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z"/>
                   <path fill="#fe2c55" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z" transform="translate(1 0)"/>
@@ -508,8 +623,51 @@
                 <span>TikTok</span>
               </a>
             </div>
+            <div class="game-links-list social-media-list" id="dieter-tutorial-links" hidden>
+              <a href="https://www.tiktok.com/@e_ighttt/video/7710905585343941909?_r=1&amp;_t=ZS-9BkRRcJJz8u" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#25f4ee" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z"/>
+                  <path fill="#fe2c55" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z" transform="translate(1 0)"/>
+                  <path fill="#fff" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z"/>
+                </svg>
+                <span>TikTok tutorial</span>
+              </a>
+              <a href="https://www.youtube.com/watch?si=ASkpclM0206o_gxH&amp;v=F_Fj4akMee8&amp;feature=youtu.be" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/>
+                  <path fill="#fff" d="m9.6 15.6 6.4-3.6-6.4-3.6z"/>
+                </svg>
+                <span>YouTube tutorial</span>
+              </a>
+            </div>
           </section>
         </section>
+        <dialog class="patch-notes-dialog" id="patch-notes-dialog" aria-labelledby="patch-notes-title">
+          <div class="patch-notes-dialog-header">
+            <h2 id="patch-notes-title">Patch Notes</h2>
+            <form method="dialog">
+              <button class="patch-notes-close" type="submit">Close</button>
+            </form>
+          </div>
+          <textarea class="patch-notes-text" aria-label="Patch notes" readonly>1. WARZONE MOBILE 3.10 MOD
+Discounted omnimovement
+
+Want to experience bo6 omnimovement but your device is unsupported? try my mod its 3.10 lab so it can work with any device
+
+What is the mod based of?
+it is based on lumen pc mod
+
+this mod offer's (8-Directional slides and dolphin dive)
+that can be enabled in the MODS menu in the settings
+
+this mod offers
+Better Lobby Menu (tactical-v5): Upgraded Select Mode UI, MP/BR map & mode picker with map previews, bot difficulty/count controls,
+
+Local Play LAN/Hotspot UI does not work technically it can detect the phone but it does not work need more improvement ❌
+
+and MP match rules
+Full Gunsmith, Equipment & Appearance Unlocks: All 146 IW9/MW2 & JUP/MW3 weapons unlocked & max-leveled, full Gunsmith attachments & Conversion Kits, all 10 Tacticals & 9 Lethals, all 38 camo categories (MW2/MW3 Completionist, Unique, Event, Prestige), 150 Gun Screens, 1,186 Charms, Large Decals, and 975 Stickers.</textarea>
+        </dialog>
       </main>
       <footer><p>MADE BY DESMOND</p></footer>
     </div>
@@ -526,15 +684,19 @@
       const channelVersion = document.querySelector("#channel-version");
       const channelBanner = document.querySelector(".channel-banner");
       const gameLinks = document.querySelector("#game-links-list");
+      const dieterGameLinks = document.querySelector("#dieter-game-links-list");
+      const patchNotesButton = document.querySelector("#patch-notes-button");
+      const patchNotesDialog = document.querySelector("#patch-notes-dialog");
       const emptyGameLinks = document.querySelector("#game-links-empty");
       const channelResourceTitle = document.querySelector("#channel-resource-title");
       const setupTutorialEmpty = document.querySelector("#setup-tutorial-empty");
       const socialMediaLinks = document.querySelector("#social-media-links");
+      const dieterTutorialLinks = document.querySelector("#dieter-tutorial-links");
       const channelDetails = {
         desmond: { name: "Desmond", version: "3.10CP" },
         tyler: { name: "Tyler", version: "3.10 CP" },
         xys: { name: "Xys", version: "" },
-        creon: { name: "Creon", version: "4.5.2 CP" },
+        creon: { name: "CreonC", version: "4.5.2 CP" },
         dieter: { name: "Dieter", version: "PC / CP / 3.8" },
         takeru: { name: "Takeru", version: "PC" }
       };
@@ -552,11 +714,15 @@
         }
         channelTitle.textContent = channel.name;
         channelBanner.classList.toggle("desmond-channel", slug === "desmond");
+        channelBanner.classList.toggle("dieter-channel", slug === "dieter");
         gameLinks.hidden = slug !== "desmond";
-        emptyGameLinks.hidden = slug === "desmond";
+        dieterGameLinks.hidden = slug !== "dieter";
+        patchNotesButton.hidden = slug !== "desmond";
+        emptyGameLinks.hidden = slug === "desmond" || slug === "dieter";
         channelResourceTitle.textContent = slug === "desmond" ? "Social media" : "Setup tutorial";
-        setupTutorialEmpty.hidden = slug === "desmond";
+        setupTutorialEmpty.hidden = slug === "desmond" || slug === "dieter";
         socialMediaLinks.hidden = slug !== "desmond";
+        dieterTutorialLinks.hidden = slug !== "dieter";
         channelVersion.textContent = channel.version
           ? `Available build: ${channel.version}`
           : "Build information not listed";
@@ -604,6 +770,10 @@
         const light = document.body.classList.toggle("light-theme");
         themeToggle.setAttribute("aria-pressed", String(light));
         themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+      });
+
+      patchNotesButton.addEventListener("click", () => {
+        patchNotesDialog.showModal();
       });
     </script>
   </body>

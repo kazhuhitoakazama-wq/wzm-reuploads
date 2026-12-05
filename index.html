@@ -391,9 +391,13 @@
             </div>
             <p id="game-links-empty" hidden>Coming soon.</p>
           </section>
-          <section class="channel-content" aria-labelledby="channel-tutorial-title">
-            <h2 id="channel-tutorial-title">Setup tutorial</h2>
-            <p>YouTube setup tutorial link will go here.</p>
+          <section class="channel-content" aria-labelledby="channel-resource-title">
+            <h2 id="channel-resource-title">Setup tutorial</h2>
+            <p id="setup-tutorial-empty">YouTube setup tutorial link will go here.</p>
+            <div class="game-links-list" id="social-media-links" hidden>
+              <a href="https://www.youtube.com/@mahirushiina2159/videos" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.tiktok.com/@mw3.warzone.steam.mobile" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
           </section>
         </section>
       </main>
@@ -413,6 +417,9 @@
       const channelBanner = document.querySelector(".channel-banner");
       const gameLinks = document.querySelector("#game-links-list");
       const emptyGameLinks = document.querySelector("#game-links-empty");
+      const channelResourceTitle = document.querySelector("#channel-resource-title");
+      const setupTutorialEmpty = document.querySelector("#setup-tutorial-empty");
+      const socialMediaLinks = document.querySelector("#social-media-links");
       const channelDetails = {
         desmond: { name: "Desmond", version: "3.10CP" },
         tyler: { name: "Tyler", version: "3.10 CP" },
@@ -437,6 +444,9 @@
         channelBanner.classList.toggle("desmond-channel", slug === "desmond");
         gameLinks.hidden = slug !== "desmond";
         emptyGameLinks.hidden = slug === "desmond";
+        channelResourceTitle.textContent = slug === "desmond" ? "Social media" : "Setup tutorial";
+        setupTutorialEmpty.hidden = slug === "desmond";
+        socialMediaLinks.hidden = slug !== "desmond";
         channelVersion.textContent = channel.version
           ? `Available build: ${channel.version}`
           : "Build information not listed";

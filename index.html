@@ -546,6 +546,9 @@
           document.querySelector("#collections").scrollIntoView();
         }
       });
+      if (!window.location.hash.startsWith("#channel-")) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
       showRoute();
 
       searchToggle.addEventListener("click", () => {

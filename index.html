@@ -328,12 +328,38 @@
         .hero::after { right: -250px; opacity: 0.65; }
         .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
-      @media (max-width: 600px) {
-        .donation-row { flex-direction: column; align-items: flex-start; }
-      }
       @media (max-width: 420px) {
         .card-grid { grid-template-columns: 1fr; }
         .game-card { min-height: 95px; }
+      }
+      @media (max-width: 600px) {
+        .hero { min-height: 350px; }
+        .hero::before { background-size: 100% 100%, 100% 100%, 100% auto; }
+        .hero::after {
+          width: 140px;
+          height: 140px;
+          right: 0;
+          top: auto;
+          bottom: 0;
+          opacity: 0.3;
+          box-shadow: 0 0 0 18px rgba(57, 217, 138, 0.035), 0 0 0 36px rgba(57, 217, 138, 0.025);
+        }
+        .hero-content { padding: 1.5rem 0; }
+        .hero h1 { font-size: clamp(2rem, 14vw, 3rem); }
+        .hero-copy { margin: 0.75rem 0 1rem; font-size: 0.875rem; }
+        .hero-links { gap: 0.45rem; }
+        .hero-links a { gap: 0.35rem; padding: 0.45rem 0.55rem; font-size: 0.78rem; }
+        .hero-links svg { width: 17px; height: 17px; }
+        .donation-row { flex-direction: column; align-items: flex-start; }
+      }
+      @media (max-width: 360px) {
+        .page-shell { padding: 0 0.55rem; }
+        .hero::after {
+          width: 112px;
+          height: 112px;
+          opacity: 0.25;
+          box-shadow: 0 0 0 12px rgba(57, 217, 138, 0.035), 0 0 0 24px rgba(57, 217, 138, 0.025);
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }

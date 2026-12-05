@@ -210,6 +210,22 @@
         background-position: center, center;
         background-size: auto, cover;
       }
+      .game-card--tyler {
+        color: #fff;
+        background:
+          linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
+          url("tyler-image.png") center / cover no-repeat;
+        background-position: center, center;
+        background-size: auto, cover;
+      }
+      .game-card--xys {
+        color: #fff;
+        background:
+          linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
+          url("xys-image.png") center / cover no-repeat;
+        background-position: center, center;
+        background-size: auto, cover;
+      }
       .game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
       .card-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; }
       .card-label strong { font-size: 1rem; text-transform: capitalize; }
@@ -246,10 +262,28 @@
           url("dieter-image.png") center / cover no-repeat;
         background-position: center, center 38%;
       }
+      .channel-banner.tyler-channel {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(9, 11, 16, 0.82), rgba(9, 11, 16, 0.3)),
+          url("tyler-image.png") center / cover no-repeat;
+        background-position: center, center 34%;
+      }
+      .channel-banner.xys-channel {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(9, 11, 16, 0.82), rgba(9, 11, 16, 0.3)),
+          url("xys-image.png") center / cover no-repeat;
+        background-position: center, center 38%;
+      }
       .channel-banner.desmond-channel .eyebrow,
-      .channel-banner.desmond-channel p:last-child { color: #e8fff2; }
+      .channel-banner.desmond-channel p:last-child,
       .channel-banner.dieter-channel .eyebrow,
-      .channel-banner.dieter-channel p:last-child { color: #e8fff2; }
+      .channel-banner.dieter-channel p:last-child,
+      .channel-banner.tyler-channel .eyebrow,
+      .channel-banner.tyler-channel p:last-child,
+      .channel-banner.xys-channel .eyebrow,
+      .channel-banner.xys-channel p:last-child { color: #e8fff2; }
       .channel-banner h1 { margin: 0.5rem 0; font-size: clamp(2.6rem, 7vw, 4.5rem); }
       .channel-banner p:last-child { margin-bottom: 0; color: var(--muted); }
       .channel-content {
@@ -499,10 +533,10 @@
               <a class="game-card game-card--desmond" href="#channel-desmond" aria-label="Open Desmond channel" data-search="desmond">
                 <div class="card-label"><strong>desmond</strong></div>
               </a>
-              <a class="game-card" href="#channel-tyler" aria-label="Open Tyler channel" data-search="tyler">
+              <a class="game-card game-card--tyler" href="#channel-tyler" aria-label="Open Tyler channel" data-search="tyler">
                 <div class="card-label"><strong>tyler</strong></div>
               </a>
-              <a class="game-card" href="#channel-xys" aria-label="Open Xys channel" data-search="xys">
+              <a class="game-card game-card--xys" href="#channel-xys" aria-label="Open Xys channel" data-search="xys">
                 <div class="card-label"><strong>xys</strong></div>
               </a>
               <a class="game-card" href="#channel-creon" aria-label="Open CreonC channel" data-search="creonc creon">
@@ -579,6 +613,28 @@
                   <path fill="#ffba00" d="M6.1 14.5h14.2l-3.1 5.9H2.9z"/>
                 </svg>
                 <span>GDRIVE</span>
+              </a>
+            </div>
+            <div class="game-links-list service-links-list" id="tyler-game-links-list" hidden>
+              <a href="https://gofile.io/d/RkiS45Cd" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#20c997" d="M5 2h9l5 5v15H5z"/>
+                  <path fill="#16885f" d="M14 2v5h5z"/>
+                  <path fill="#fff" d="M8 11h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/>
+                </svg>
+                <span>GOFILE</span>
+                <small>Use VPN or DNS 1.1.1.1</small>
+              </a>
+            </div>
+            <div class="game-links-list service-links-list" id="xys-game-links-list" hidden>
+              <a href="https://gofile.io/d/LwO0NwMG" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#20c997" d="M5 2h9l5 5v15H5z"/>
+                  <path fill="#16885f" d="M14 2v5h5z"/>
+                  <path fill="#fff" d="M8 11h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/>
+                </svg>
+                <span>GOFILE</span>
+                <small>Use VPN or DNS 1.1.1.1</small>
               </a>
             </div>
             <div class="game-links-list service-links-list" id="dieter-game-links-list" hidden>
@@ -684,6 +740,8 @@ Full Gunsmith, Equipment & Appearance Unlocks: All 146 IW9/MW2 & JUP/MW3 weapons
       const channelVersion = document.querySelector("#channel-version");
       const channelBanner = document.querySelector(".channel-banner");
       const gameLinks = document.querySelector("#game-links-list");
+      const tylerGameLinks = document.querySelector("#tyler-game-links-list");
+      const xysGameLinks = document.querySelector("#xys-game-links-list");
       const dieterGameLinks = document.querySelector("#dieter-game-links-list");
       const patchNotesButton = document.querySelector("#patch-notes-button");
       const patchNotesDialog = document.querySelector("#patch-notes-dialog");
@@ -715,10 +773,14 @@ Full Gunsmith, Equipment & Appearance Unlocks: All 146 IW9/MW2 & JUP/MW3 weapons
         channelTitle.textContent = channel.name;
         channelBanner.classList.toggle("desmond-channel", slug === "desmond");
         channelBanner.classList.toggle("dieter-channel", slug === "dieter");
+        channelBanner.classList.toggle("tyler-channel", slug === "tyler");
+        channelBanner.classList.toggle("xys-channel", slug === "xys");
         gameLinks.hidden = slug !== "desmond";
+        tylerGameLinks.hidden = slug !== "tyler";
+        xysGameLinks.hidden = slug !== "xys";
         dieterGameLinks.hidden = slug !== "dieter";
         patchNotesButton.hidden = slug !== "desmond";
-        emptyGameLinks.hidden = slug === "desmond" || slug === "dieter";
+        emptyGameLinks.hidden = slug === "desmond" || slug === "tyler" || slug === "xys" || slug === "dieter";
         channelResourceTitle.textContent = slug === "desmond" ? "Social media" : "Setup tutorial";
         setupTutorialEmpty.hidden = slug === "desmond" || slug === "dieter";
         socialMediaLinks.hidden = slug !== "desmond";

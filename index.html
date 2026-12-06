@@ -1,1 +1,851 @@
-const patchNotesButton
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="WZM Reuploads information hub." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap" rel="stylesheet" />
+    <title>WZM Reuploads</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #090b10;
+        --page-rgb: 9, 11, 16;
+        --panel: #11151d;
+        --panel-raised: #171d28;
+        --text: #f3f5f8;
+        --muted: #a7afbd;
+        --line: #29313e;
+        --accent: #39d98a;
+        --accent-soft: #7cebb0;
+        --focus: #ffd166;
+        font-family: "Tektur", "Segoe UI", Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a { color: inherit; }
+      a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 4px;
+      }
+      .skip-link {
+        position: absolute;
+        z-index: 5;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.65rem 1rem;
+        transform: translateY(-160%);
+        background: var(--text);
+        color: var(--page);
+        border-radius: 0.35rem;
+      }
+      .skip-link:focus { transform: translateY(0); }
+      .page-shell { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+      .topbar {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        color: var(--accent);
+        font-size: 1.65rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+      .top-actions { display: flex; gap: 0.65rem; }
+      button {
+        font: inherit;
+        color: var(--text);
+      }
+      .icon-button {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        background: var(--panel);
+        cursor: pointer;
+      }
+      .icon-button:hover { background: var(--panel-raised); }
+      .icon-button svg, .hero-links svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+      .hero {
+        min-height: 390px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        background-image:
+          linear-gradient(to bottom, rgba(var(--page-rgb), 0.18), rgba(var(--page-rgb), 0.24) 70%, var(--page)),
+          linear-gradient(to right, rgba(var(--page-rgb), 0.48), rgba(var(--page-rgb), 0.18) 55%, rgba(var(--page-rgb), 0.32)),
+          url("bottom-fade.png");
+        background-position: center, center, center 35%;
+        background-repeat: no-repeat;
+        background-size: 100% 100%, 100% 100%, cover;
+        pointer-events: none;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        right: 3%;
+        top: -30px;
+        border: 1px solid rgba(57, 217, 138, 0.2);
+        border-radius: 50%;
+        background: var(--page) url("warzone-cover.png?v=2") center / cover no-repeat;
+        box-shadow: 0 0 0 42px rgba(57, 217, 138, 0.035), 0 0 0 90px rgba(57, 217, 138, 0.025);
+        pointer-events: none;
+      }
+      .hero-content { position: relative; z-index: 1; padding: 3.5rem 0; }
+      .eyebrow, .section-heading h2 {
+        margin: 0;
+        color: var(--accent-soft);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0.3rem 0 0.75rem;
+        font-size: clamp(3.2rem, 9vw, 6.2rem);
+        line-height: 0.88;
+        letter-spacing: -0.055em;
+      }
+      h1 span { color: var(--accent); }
+      .hero-copy { color: var(--muted); margin: 1.25rem 0 1.5rem; }
+      .hero-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+      .hero-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        background: var(--panel);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .hero-links a:hover { border-color: var(--accent); }
+      .content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding: 2.5rem 0 3rem;
+      }
+      .section-heading { margin-bottom: 1.2rem; }
+      .section-heading h2 { color: var(--text); font-size: 1.25rem; letter-spacing: 0; text-transform: none; }
+      .section-heading h2 span { color: var(--accent); }
+      .section-heading p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+      .search-wrap { margin: 1rem 0; }
+      .search-wrap[hidden] { display: none; }
+      .search-wrap label { display: block; margin-bottom: 0.35rem; font-size: 0.85rem; }
+      .search-wrap input {
+        width: 100%;
+        padding: 0.75rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+      }
+      .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+      .game-card {
+        min-height: 132px;
+        display: flex;
+        align-items: end;
+        padding: 1rem;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 0.6rem;
+        background:
+          linear-gradient(145deg, transparent 10%, rgba(57, 217, 138, 0.18)),
+          linear-gradient(35deg, var(--panel-raised), #202735);
+        transition: border-color 150ms ease, transform 150ms ease;
+        color: inherit;
+        text-decoration: none;
+      }
+      .game-card[hidden] { display: none; }
+      .game-card--desmond {
+        color: #fff;
+        background:
+          linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
+          url("desmond-image.jpe") center / cover no-repeat;
+        background-position: center, center 25%;
+        background-size: auto, cover;
+      }
+      .game-card--dieter {
+        color: #fff;
+        background:
+          linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
+          url("dieter-image.png") center / cover no-repeat;
+        background-position: center, center;
+        background-size: auto, cover;
+      }
+      .game-card--tyler {
+        color: #fff;
+        background:
+          linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
+          url("tyler-image.png") center / cover no-repeat;
+        background-position: center, center;
+        background-size: auto, cover;
+      }
+      .game-card--xys {
+        color: #fff;
+        background:
+          linear-gradient(0deg, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0.12)),
+          url("xys-image.png") center / cover no-repeat;
+        background-position: center, center;
+        background-size: auto, cover;
+      }
+      .game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .card-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; }
+      .card-label strong { font-size: 1rem; text-transform: capitalize; }
+      .card-label small { color: var(--muted); }
+      .empty-state { color: var(--muted); }
+      .channel-view { padding: 2rem 0 3rem; }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 1.2rem;
+        color: var(--accent-soft);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .back-link:hover { text-decoration: underline; }
+      .channel-banner {
+        padding: clamp(1.5rem, 5vw, 3rem);
+        border: 1px solid var(--line);
+        border-radius: 0.7rem;
+        background:
+          linear-gradient(120deg, rgba(57, 217, 138, 0.16), transparent 70%),
+          var(--panel);
+      }
+      .channel-banner.desmond-channel {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(9, 11, 16, 0.88), rgba(9, 11, 16, 0.3)),
+          url("desmond-image.jpe") center / cover no-repeat;
+        background-position: center, center 10%;
+      }
+      .channel-banner.dieter-channel {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(9, 11, 16, 0.82), rgba(9, 11, 16, 0.3)),
+          url("dieter-image.png") center / cover no-repeat;
+        background-position: center, center 38%;
+      }
+      .channel-banner.tyler-channel {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(9, 11, 16, 0.82), rgba(9, 11, 16, 0.3)),
+          url("tyler-image.png") center / cover no-repeat;
+        background-position: center, center 34%;
+      }
+      .channel-banner.xys-channel {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(9, 11, 16, 0.82), rgba(9, 11, 16, 0.3)),
+          url("xys-image.png") center / cover no-repeat;
+        background-position: center, center 38%;
+      }
+      .channel-banner.desmond-channel .eyebrow,
+      .channel-banner.desmond-channel p:last-child,
+      .channel-banner.dieter-channel .eyebrow,
+      .channel-banner.dieter-channel p:last-child,
+      .channel-banner.tyler-channel .eyebrow,
+      .channel-banner.tyler-channel p:last-child,
+      .channel-banner.xys-channel .eyebrow,
+      .channel-banner.xys-channel p:last-child { color: #e8fff2; }
+      .channel-banner h1 { margin: 0.5rem 0; font-size: clamp(2.6rem, 7vw, 4.5rem); }
+      .channel-banner p:last-child { margin-bottom: 0; color: var(--muted); }
+      .channel-content {
+        margin-top: 1.2rem;
+        padding: 1.2rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: var(--panel);
+      }
+      .channel-content h2 { margin-top: 0; }
+      .channel-content p { margin-bottom: 0; color: var(--muted); }
+      .channel-heading-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.83em;
+      }
+      .channel-heading-row h2 { margin: 0; }
+      .game-links-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 0.8rem;
+      }
+      .game-links-list[hidden] { display: none; }
+      .game-links-list a {
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: var(--panel-raised);
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .game-links-list a::after { content: "↗"; color: var(--accent-soft); }
+      .game-links-list a:hover { border-color: var(--accent); color: var(--accent-soft); }
+      .service-links-list a,
+      .social-media-list a { justify-content: flex-start; gap: 0.75rem; }
+      .service-links-list a { flex-wrap: wrap; }
+      .service-links-list small {
+        max-width: 9rem;
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: right;
+      }
+      .service-links-list svg,
+      .social-media-list svg { width: 1.75rem; height: 1.75rem; flex: 0 0 auto; }
+      .patch-notes-button {
+        min-height: 44px;
+        padding: 0.6rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: var(--panel-raised);
+        color: inherit;
+        font: inherit;
+        font-weight: 800;
+        text-align: left;
+      }
+      .patch-notes-button:hover { border-color: var(--accent); color: var(--accent-soft); }
+      .patch-notes-unread {
+        width: 1.35rem;
+        height: 1.35rem;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #ef4444;
+        color: #fff;
+        font-size: 0.72rem;
+        line-height: 1;
+      }
+      .patch-notes-unread[hidden] { display: none; }
+      .patch-notes-dialog {
+        width: min(32rem, calc(100vw - 2rem));
+        max-width: 32rem;
+        padding: 1.2rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: var(--panel);
+        color: var(--text);
+        box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.45);
+      }
+      .patch-notes-dialog::backdrop { background: rgba(9, 11, 16, 0.72); }
+      .patch-notes-dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .patch-notes-dialog-header h2 { margin: 0; font-size: 1.15rem; }
+      .patch-notes-close {
+        padding: 0.45rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        background: var(--panel-raised);
+        cursor: pointer;
+      }
+      .patch-notes-close:hover { border-color: var(--accent); }
+      .patch-notes-text {
+        width: 100%;
+        height: 16rem;
+        max-height: 55vh;
+        margin-top: 1rem;
+        padding: 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        background: var(--page);
+        color: var(--text);
+        font: inherit;
+        overflow-y: auto;
+        resize: vertical;
+      }
+      .faq { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); }
+      .faq h2 { margin: 0 0 0.8rem; font-size: 1.25rem; }
+      .faq details { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+      .faq summary { cursor: pointer; font-weight: 700; }
+      .faq details p { margin-bottom: 0; color: var(--muted); }
+      .donation-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+      .donation-row p { flex: 1; margin: 0; }
+      .donation-qr { flex: 0 0 180px; margin: 0; text-align: center; }
+      .donation-qr > img {
+        display: block;
+        width: 180px;
+        height: 180px;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        background: #fff;
+      }
+      .donation-qr figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem; }
+      .coffee-mascot {
+        display: inline-block;
+        width: 1.6rem;
+        height: 1.6rem;
+        margin-left: 0.2rem;
+        border-radius: 50%;
+        background: #fff;
+        object-fit: contain;
+        vertical-align: middle;
+      }
+      .discord-invites {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-top: 0.5rem;
+      }
+      .discord-invite {
+        display: inline-block;
+        padding: 0.55rem 0.85rem;
+        border-radius: 0.45rem;
+        background: var(--accent);
+        color: var(--page);
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .discord-invite:hover { filter: brightness(0.92); }
+      footer { padding: 1.3rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; }
+      .light-theme {
+        color-scheme: light;
+        --page: #f4f6f9;
+        --page-rgb: 244, 246, 249;
+        --panel: #fff;
+        --panel-raised: #e8edf3;
+        --text: #18202b;
+        --muted: #4b5868;
+        --line: #cbd3dd;
+        --accent: #15803d;
+        --accent-soft: #166534;
+        --focus: #713e00;
+      }
+      @media (max-width: 760px) {
+        .page-shell { padding: 0 1.1rem; }
+        .content-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        .hero::after { right: -250px; opacity: 0.65; }
+        .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 420px) {
+        .card-grid { grid-template-columns: 1fr; }
+        .game-card { min-height: 95px; }
+      }
+      @media (max-width: 600px) {
+        .hero { min-height: 350px; }
+        .hero::before { background-size: 100% 100%, 100% 100%, 100% auto; }
+        .hero::after {
+          width: 140px;
+          height: 140px;
+          right: 0;
+          top: auto;
+          bottom: 0;
+          opacity: 0.3;
+          box-shadow: 0 0 0 18px rgba(57, 217, 138, 0.035), 0 0 0 36px rgba(57, 217, 138, 0.025);
+        }
+        .hero-content { padding: 1.5rem 0; }
+        .hero h1 { font-size: clamp(2rem, 14vw, 3rem); }
+        .hero-copy { margin: 0.75rem 0 1rem; font-size: 0.875rem; }
+        .hero-links { gap: 0.45rem; }
+        .hero-links a { gap: 0.35rem; padding: 0.45rem 0.55rem; font-size: 0.78rem; }
+        .hero-links svg { width: 17px; height: 17px; }
+        .donation-row { flex-direction: column; align-items: flex-start; }
+      }
+      @media (max-width: 360px) {
+        .page-shell { padding: 0 0.55rem; }
+        .hero::after {
+          width: 112px;
+          height: 112px;
+          opacity: 0.25;
+          box-shadow: 0 0 0 12px rgba(57, 217, 138, 0.035), 0 0 0 24px rgba(57, 217, 138, 0.025);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="WZM Reuploads home">WZM</a>
+        <nav class="top-actions" aria-label="Page controls">
+          <button class="icon-button" id="search-toggle" type="button" aria-label="Show collection search" aria-expanded="false" aria-controls="collection-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+          </button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"></path></svg>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <div id="home-view">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-content">
+            <p class="eyebrow">WZM</p>
+            <h1 id="hero-title">WZM<br><span>REUPLOADS</span></h1>
+            <p class="hero-copy">Built for players who need reliable links.<br>Fast access, clear listings, and updates.</p>
+            <nav class="hero-links" aria-label="Explore this site">
+              <a href="#collections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg>Browse collections</a>
+              <a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.7 9a2.4 2.4 0 1 1 4.1 1.7c-.9.8-1.8 1.2-1.8 2.8M12 16.5v.1"></path></svg>FAQ</a>
+            </nav>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="collections" id="collections" aria-labelledby="collections-title">
+            <div class="section-heading">
+              <h2 id="collections-title"><span aria-hidden="true">//</span> Collections</h2>
+              <p>Selected reuploads from trusted sources and preferred builds.</p>
+            </div>
+            <div class="search-wrap" id="collection-search" hidden>
+              <label for="collection-filter">Search collections</label>
+              <input id="collection-filter" type="search" placeholder="Try a collection name" autocomplete="off">
+            </div>
+            <div class="card-grid" id="collection-list">
+              <a class="game-card game-card--desmond" href="#channel-desmond" aria-label="Open Desmond channel" data-search="desmond">
+                <div class="card-label"><strong>desmond</strong></div>
+              </a>
+              <a class="game-card game-card--tyler" href="#channel-tyler" aria-label="Open Tyler channel" data-search="tyler">
+                <div class="card-label"><strong>tyler</strong></div>
+              </a>
+              <a class="game-card game-card--xys" href="#channel-xys" aria-label="Open Xys channel" data-search="xys">
+                <div class="card-label"><strong>xys</strong></div>
+              </a>
+              <a class="game-card" href="#channel-creon" aria-label="Open CreonC channel" data-search="creonc creon">
+                <div class="card-label"><strong>CreonC</strong></div>
+              </a>
+              <a class="game-card game-card--dieter" href="#channel-dieter" aria-label="Open Dieter channel" data-search="dieter">
+                <div class="card-label"><strong>dieter</strong></div>
+              </a>
+              <a class="game-card" href="#channel-takeru" aria-label="Open Takeru channel" data-search="takeru">
+                <div class="card-label"><strong>takeru</strong></div>
+              </a>
+            </div>
+            <p class="empty-state" id="empty-state" role="status" hidden>No matching collections.</p>
+          </section>
+
+        </div>
+
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title"><span class="eyebrow">//</span> Frequently asked questions</h2>
+          <details open>
+            <summary>Discord for more information</summary>
+            <div class="discord-invites" role="group" aria-label="Discord servers">
+              <a class="discord-invite" href="https://discord.gg/mhWrEDczZ" target="_blank" rel="noopener noreferrer" aria-label="Join Desmond's Discord (opens in a new tab)">Desmond Discord</a>
+              <a class="discord-invite" href="https://discord.gg/3DySp4XTE" target="_blank" rel="noopener noreferrer" aria-label="Join Tyler's Discord (opens in a new tab)">Tyler's Discord</a>
+              <a class="discord-invite" href="https://discord.gg/tyH6UESMX" target="_blank" rel="noopener noreferrer" aria-label="Join Takeru's Discord (opens in a new tab)">Takeru's Discord</a>
+              <a class="discord-invite" href="https://discord.gg/HYScpEuJX" target="_blank" rel="noopener noreferrer" aria-label="Join Dieter's Discord (opens in a new tab)">Dieter's Discord</a>
+            </div>
+          </details>
+          <details open>
+            <summary>This is a reupload channel</summary>
+            <div class="donation-row">
+              <p>We don't earn money or make a profit from reuploads, but donations are welcome.</p>
+              <figure class="donation-qr">
+                <img src="donation-qr.png" alt="Donation QR code" width="180" height="180" loading="lazy" decoding="async">
+                <figcaption>Scan with GCash — ₱25 for a coffee <img class="coffee-mascot" src="donation-mascot.png" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></figcaption>
+              </figure>
+            </div>
+          </details>
+        </section>
+        </div>
+        <section class="channel-view" id="channel-view" aria-labelledby="channel-title" hidden>
+          <a class="back-link" href="#collections">← Back to collections</a>
+          <div class="channel-banner">
+            <p class="eyebrow">COLLECTION CHANNEL</p>
+            <h1 id="channel-title" tabindex="-1"></h1>
+            <p id="channel-version"></p>
+          </div>
+          <section class="channel-content" aria-labelledby="channel-lobby-title">
+            <div class="channel-heading-row">
+              <h2 id="channel-lobby-title">Game links</h2>
+              <button class="patch-notes-button" id="patch-notes-button" type="button" aria-haspopup="dialog" aria-controls="patch-notes-dialog" hidden>
+                Patch Notes
+                <span class="patch-notes-unread" id="patch-notes-unread" aria-label="1 unread patch note">1</span>
+              </button>
+            </div>
+            <div class="game-links-list service-links-list" id="game-links-list">
+              <a href="https://www.mediafire.com/file/s2xvv5ws0664s2e/warzone+mobile+3.10+framegen+update+.apks/file" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#36a9e1" d="M3 18.5 8.2 5h3.4L6.4 18.5z"/>
+                  <path fill="#70c24a" d="M8.2 18.5 13.4 5h3.4l-5.2 13.5z"/>
+                  <path fill="#f2bd38" d="M13.4 18.5 18.6 5H22l-5.2 13.5z"/>
+                </svg>
+                <span>MEDIAFIRE</span>
+              </a>
+              <a href="https://drive.google.com/drive/folders/17Wq-JZLxwmr86ilK5U8Hnrjv6yb4aVOX" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#00832d" d="M7.2 2h6.1L6.1 14.5H0z"/>
+                  <path fill="#0066da" d="M13.3 2 24 20.5h-6.1L7.2 2z"/>
+                  <path fill="#ffba00" d="M6.1 14.5h14.2l-3.1 5.9H2.9z"/>
+                </svg>
+                <span>GDRIVE</span>
+              </a>
+            </div>
+            <div class="game-links-list service-links-list" id="tyler-game-links-list" hidden>
+              <a href="https://gofile.io/d/RkiS45Cd" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#20c997" d="M5 2h9l5 5v15H5z"/>
+                  <path fill="#16885f" d="M14 2v5h5z"/>
+                  <path fill="#fff" d="M8 11h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/>
+                </svg>
+                <span>GOFILE</span>
+                <small>Use VPN or DNS 1.1.1.1</small>
+              </a>
+            </div>
+            <div class="game-links-list service-links-list" id="xys-game-links-list" hidden>
+              <a href="https://gofile.io/d/LwO0NwMG" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#20c997" d="M5 2h9l5 5v15H5z"/>
+                  <path fill="#16885f" d="M14 2v5h5z"/>
+                  <path fill="#fff" d="M8 11h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/>
+                </svg>
+                <span>GOFILE</span>
+                <small>Use VPN or DNS 1.1.1.1</small>
+              </a>
+            </div>
+            <div class="game-links-list service-links-list" id="dieter-game-links-list" hidden>
+              <a href="https://www.mediafire.com/file/y9upgux2n84cx80/Warzone_16112026_installer.rar/file?action=check" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#36a9e1" d="M3 18.5 8.2 5h3.4L6.4 18.5z"/>
+                  <path fill="#70c24a" d="M8.2 18.5 13.4 5h3.4l-5.2 13.5z"/>
+                  <path fill="#f2bd38" d="M13.4 18.5 18.6 5H22l-5.2 13.5z"/>
+                </svg>
+                <span>MEDIAFIRE</span>
+                <small>game apk</small>
+              </a>
+              <a href="https://www.mediafire.com/file/c43u6aimwout1w0/Warzone_Update_1911.apk/file?action=check" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#36a9e1" d="M3 18.5 8.2 5h3.4L6.4 18.5z"/>
+                  <path fill="#70c24a" d="M8.2 18.5 13.4 5h3.4l-5.2 13.5z"/>
+                  <path fill="#f2bd38" d="M13.4 18.5 18.6 5H22l-5.2 13.5z"/>
+                </svg>
+                <span>MEDIAFIRE</span>
+                <small>1911 update</small>
+              </a>
+            </div>
+            <p id="game-links-empty" hidden>Coming soon.</p>
+          </section>
+          <section class="channel-content" aria-labelledby="channel-resource-title">
+            <h2 id="channel-resource-title">Setup tutorial</h2>
+            <p id="setup-tutorial-empty">YouTube setup tutorial link will go here.</p>
+            <div class="game-links-list social-media-list" id="social-media-links" hidden>
+              <a href="https://www.youtube.com/@mahirushiina2159/videos" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/>
+                  <path fill="#fff" d="m9.6 15.6 6.4-3.6-6.4-3.6z"/>
+                </svg>
+                <span>YouTube</span>
+              </a>
+              <a href="https://www.tiktok.com/@mw3.warzone.steam.mobile?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#25f4ee" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z"/>
+                  <path fill="#fe2c55" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z" transform="translate(1 0)"/>
+                  <path fill="#fff" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z"/>
+                </svg>
+                <span>TikTok</span>
+              </a>
+            </div>
+            <div class="game-links-list social-media-list" id="dieter-tutorial-links" hidden>
+              <a href="https://www.tiktok.com/@e_ighttt/video/7710905585343941909?_r=1&amp;_t=ZS-9BkRRcJJz8u" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#25f4ee" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z"/>
+                  <path fill="#fe2c55" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z" transform="translate(1 0)"/>
+                  <path fill="#fff" d="M14 2h3.3c.3 2.2 1.6 3.8 3.7 4.4v3.4a9.3 9.3 0 0 1-4-1.4v6.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.5a2.8 2.8 0 1 0 1.9 2.7V2z"/>
+                </svg>
+                <span>TikTok tutorial</span>
+              </a>
+              <a href="https://www.youtube.com/watch?si=ASkpclM0206o_gxH&amp;v=F_Fj4akMee8&amp;feature=youtu.be" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/>
+                  <path fill="#fff" d="m9.6 15.6 6.4-3.6-6.4-3.6z"/>
+                </svg>
+                <span>YouTube tutorial</span>
+              </a>
+            </div>
+          </section>
+        </section>
+        <dialog class="patch-notes-dialog" id="patch-notes-dialog" aria-labelledby="patch-notes-title">
+          <div class="patch-notes-dialog-header">
+            <h2 id="patch-notes-title">Patch Notes</h2>
+            <form method="dialog">
+              <button class="patch-notes-close" type="submit">Close</button>
+            </form>
+          </div>
+          <textarea class="patch-notes-text" aria-label="Patch notes" readonly>Version 3
+
+🎮 WZM 3.10 Modded Build — V3 Patch Notes
+
+• Shipment is here. Ported from WZM 3.8 and playable offline in Multiplayer and Local Play (Host LAN). No extra download required.
+• Redesigned Advanced Graphics. Three tabs organize Display, Lighting & Effects, and World & Textures. Settings apply instantly, with live FPS and resolution readouts.
+• Smoother Third Person. Reduced stutter and improved over-the-shoulder framing. Toggle it in Settings → MODS.
+• Tougher Offline Bots. Bots sprint, slide, dive, strafe, and retreat at low health. Improved aim tracking, removed hip-fire spread, and enabled sustained full-auto fire. Toggle the overhaul in Settings → MODS. It pauses when TEST practice bots are selected.
+• Bot Damage by Difficulty. Recruit 1.0× · Regular 1.5× · Hardened 1.8× · Veteran 2.1×
+• Bot Team Fix. The Enemy Bots and Allied Bots counters now match their teams.
+
+FRAME GEN AND BETTER UI IS NOW AVAILABLE SHIPMENT IS SUPPORTED BUT YOU NEED A PC TO SET IT UP</textarea>
+        </dialog>
+      </main>
+      <footer><p>MADE BY DESMOND</p></footer>
+    </div>
+    <script>
+      const searchToggle = document.querySelector("#search-toggle");
+      const searchWrap = document.querySelector("#collection-search");
+      const searchInput = document.querySelector("#collection-filter");
+      const cards = [...document.querySelectorAll(".game-card")];
+      const emptyState = document.querySelector("#empty-state");
+      const themeToggle = document.querySelector("#theme-toggle");
+      const homeView = document.querySelector("#home-view");
+      const channelView = document.querySelector("#channel-view");
+      const channelTitle = document.querySelector("#channel-title");
+      const channelVersion = document.querySelector("#channel-version");
+      const channelBanner = document.querySelector(".channel-banner");
+      const gameLinks = document.querySelector("#game-links-list");
+      const tylerGameLinks = document.querySelector("#tyler-game-links-list");
+      const xysGameLinks = document.querySelector("#xys-game-links-list");
+      const dieterGameLinks = document.querySelector("#dieter-game-links-list");
+      const patchNotesButton = document.querySelector("#patch-notes-button");
+      const patchNotesUnread = document.querySelector("#patch-notes-unread");
+      const patchNotesDialog = document.querySelector("#patch-notes-dialog");
+      const emptyGameLinks = document.querySelector("#game-links-empty");
+      const channelResourceTitle = document.querySelector("#channel-resource-title");
+      const setupTutorialEmpty = document.querySelector("#setup-tutorial-empty");
+      const socialMediaLinks = document.querySelector("#social-media-links");
+      const dieterTutorialLinks = document.querySelector("#dieter-tutorial-links");
+      const channelDetails = {
+        desmond: { name: "Desmond", version: "3.10CP" },
+        tyler: { name: "Tyler", version: "3.10 CP" },
+        xys: { name: "Xys", version: "" },
+        creon: { name: "CreonC", version: "4.5.2 CP" },
+        dieter: { name: "Dieter", version: "PC / CP / 3.8" },
+        takeru: { name: "Takeru", version: "PC" }
+      };
+
+      function showRoute() {
+        const slug = window.location.hash.startsWith("#channel-")
+          ? window.location.hash.slice("#channel-".length)
+          : "";
+        const channel = channelDetails[slug];
+        homeView.hidden = Boolean(channel);
+        channelView.hidden = !channel;
+        if (!channel) {
+          document.title = "WZM Reuploads";
+          return;
+        }
+        channelTitle.textContent = channel.name;
+        channelBanner.classList.toggle("desmond-channel", slug === "desmond");
+        channelBanner.classList.toggle("dieter-channel", slug === "dieter");
+        channelBanner.classList.toggle("tyler-channel", slug === "tyler");
+        channelBanner.classList.toggle("xys-channel", slug === "xys");
+        gameLinks.hidden = slug !== "desmond";
+        tylerGameLinks.hidden = slug !== "tyler";
+        xysGameLinks.hidden = slug !== "xys";
+        dieterGameLinks.hidden = slug !== "dieter";
+        patchNotesButton.hidden = slug !== "desmond";
+        emptyGameLinks.hidden = slug === "desmond" || slug === "tyler" || slug === "xys" || slug === "dieter";
+        channelResourceTitle.textContent = slug === "desmond" ? "Social media" : "Setup tutorial";
+        setupTutorialEmpty.hidden = slug === "desmond" || slug === "dieter";
+        socialMediaLinks.hidden = slug !== "desmond";
+        dieterTutorialLinks.hidden = slug !== "dieter";
+        channelVersion.textContent = channel.version
+          ? `Available build: ${channel.version}`
+          : "Build information not listed";
+        document.title = `${channel.name} | WZM Reuploads`;
+      }
+
+      window.addEventListener("hashchange", () => {
+        showRoute();
+        if (!channelView.hidden) {
+          channelTitle.focus();
+          window.scrollTo(0, 0);
+        } else if (window.location.hash === "#collections") {
+          document.querySelector("#collections").scrollIntoView();
+        }
+      });
+      if (!window.location.hash.startsWith("#channel-")) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      showRoute();
+
+      searchToggle.addEventListener("click", () => {
+        const opening = searchWrap.hidden;
+        searchWrap.hidden = !opening;
+        searchToggle.setAttribute("aria-expanded", String(opening));
+        if (opening) searchInput.focus();
+        else {
+          searchInput.value = "";
+          cards.forEach((card) => { card.hidden = false; });
+          emptyState.hidden = true;
+        }
+      });
+
+      searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const matches = card.dataset.search.includes(query);
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+        emptyState.hidden = visibleCount > 0;
+      });
+
+      themeToggle.addEventListener("click", () => {
+        const light = document.body.classList.toggle("light-theme");
+        themeToggle.setAttribute("aria-pressed", String(light));
+        themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+      });
+
+      patchNotesButton.addEventListener("click", () => {
+        patchNotesUnread.hidden = true;
+        localStorage.setItem("desmond-patch-notes-v3.10-read", "true");
+        patchNotesDialog.showModal();
+      });
+
+      patchNotesUnread.hidden = localStorage.getItem("desmond-patch-notes-v3.10-read") === "true";
+    </script>
+  </body>
+</html>
